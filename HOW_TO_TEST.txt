@@ -1,0 +1,52 @@
+HEATHER CHENY VAULT — HOW TO TEST
+=====================================
+
+This is the "vault" tool: people with the right two codes can view a
+live list of items (Needed / Procured / Still needed). It works the
+same way as secretpass — per-person codes, 3 wrong tries locks
+someone out, admin manually unlocks and sees every attempt.
+
+This copy starts empty (no members, no items yet).
+
+
+RUN IT IN TERMINAL
+---------------------
+1. Open Terminal.
+2. Go into this folder, e.g.:
+       cd ~/Desktop/heather-vault
+3. Install what it needs (only needed once):
+       pip3 install Flask gunicorn
+   If that complains, try:
+       pip3 install --break-system-packages Flask gunicorn
+4. Start it:
+       python3 app.py
+5. It will print something like:
+       Running on http://0.0.0.0:8912
+   Leave that Terminal window open.
+6. Open your browser and go to:
+       http://localhost:8912
+
+   Admin page: http://localhost:8912/admin/login
+   Username: admin
+   Password: HcVault-9k2L-Rm7q
+
+
+TRY IT LIKE A REAL USER
+---------------------------
+1. Log into admin, add a member (name + 2 codes).
+2. Add a few items and set each one's status (Needed / Procured /
+   Still needed).
+3. Go to the main page (http://localhost:8912), type that member's
+   two codes — you should land on the vault and see the items
+   grouped by status.
+4. Try wrong codes 3 times in a row — confirm it locks you out.
+5. Back in admin, find that attempt in "All attempts" and click
+   "Unlock this visitor" to let them try again.
+6. Change an item's status from admin and reload the vault page to
+   see it move to the new group.
+
+To stop the app: click into Terminal and press Ctrl+C.
+
+Note: this runs separately from secretpass — different folder,
+different port (8912 vs 8911) — so you can have both open on your
+Mac at the same time without clashing.
