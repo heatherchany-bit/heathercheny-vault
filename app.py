@@ -22,9 +22,12 @@ PAGE_CSS = """
 <style>
   :root{--bg:#0f172a;--card:#1e293b;--fg:#e2e8f0;--muted:#94a3b8;--accent:#a855f7;--line:#334155;--ok:#22c55e;--bad:#ef4444}
   *{box-sizing:border-box}
-  body{background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;margin:0;padding:24px 16px;min-height:100vh}
-  .wrap{max-width:560px;margin:0 auto}
+  body{background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;margin:0;padding:24px 16px;min-height:100vh;display:flex;flex-direction:column}
+  body.narrow-page{align-items:center;justify-content:center}
+  body.wide-page{align-items:stretch;justify-content:flex-start}
+  .wrap{max-width:560px;margin:0 auto;width:100%}
   .wide{max-width:900px}
+  .vault-icon{font-size:2.4rem;line-height:1;margin-bottom:6px}
   h1{font-size:1.4rem;margin:0 0 6px}
   h2{font-size:1.1rem;margin:28px 0 10px;color:var(--fg)}
   p.sub{color:var(--muted);margin:0 0 24px;font-size:.95rem}
@@ -138,7 +141,8 @@ def require_admin(fn):
 
 def page(body, wide=False):
     cls = "wrap wide" if wide else "wrap"
-    return f"<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Heather Cheny Vault</title>{PAGE_CSS}</head><body><div class='{cls}'>{body}</div></body></html>"
+    body_cls = "wide-page" if wide else "narrow-page"
+    return f"<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Heather Cheny Vault</title>{PAGE_CSS}</head><body class='{body_cls}'><div class='{cls}'>{body}</div></body></html>"
 
 
 @app.get("/")
@@ -162,6 +166,7 @@ def member_page():
 
     body = """
     <div class="card">
+      <div class="vault-icon">🗂️🔐</div>
       <h1>Heather Cheny &mdash; Sourcing Vault</h1>
       <p class="sub">Enter your two codes to view the current items list.</p>
       <form method="post" action="/check">
