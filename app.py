@@ -162,14 +162,26 @@ def page(body, wide=False):
 def is_valid_email(addr):
     return bool(re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", addr or ""))
 
+SENDER_NAME = os.environ.get("SENDER_NAME", "Heather Cheny Agency")
+SENDER_WEBSITE = os.environ.get("SENDER_WEBSITE", "heatherchenyagency.com")
+
+def email_signature():
+    return (
+        "\n\n--\n"
+        f"{SENDER_NAME}\n"
+        f"{SENDER_WEBSITE}\n"
+        "This message was sent to you because you're a client of ours."
+    )
+
 def send_one_email(to_addr, subject, body_text):
     """Send one email through Brevo (or whatever SMTP_* settings are set). Returns '' on success, or an error message."""
     if not SMTP_HOST or not SMTP_FROM:
         return "Email is not set up yet (missing SMTP settings)."
     try:
-        msg = MIMEText(body_text)
+        full_body = body_text.rstrip() + email_signature()
+        msg = MIMEText(full_body)
         msg["Subject"] = subject
-        msg["From"] = SMTP_FROM
+        msg["From"] = f"{SENDER_NAME} <{SMTP_FROM}>"
         msg["To"] = to_addr
         with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=20) as server:
             server.starttls()
